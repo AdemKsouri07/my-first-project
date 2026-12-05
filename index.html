@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21150f">
+  <meta name="description" content="Bun & Bloom — café de spécialité, pâtisseries maison et livraison à Tunis.">
+  <title>Bun & Bloom — Le café qui vous ressemble</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Du bon café, des bonnes vibes — livraison offerte dès 45 DT</div>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Bun & Bloom, accueil">
+      <span class="brand-mark" aria-hidden="true">B<span>&</span>B</span>
+      <span class="brand-name">BUN <i>&</i> BLOOM<small>COFFEE HOUSE · TUNIS</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#menu">Notre menu</a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#visite">Nous trouver</a>
+    </nav>
+    <button class="cart-button" type="button" aria-label="Ouvrir le panier">
+      <span>Panier</span><span class="cart-count" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> TORRÉFIÉ AVEC AMOUR À TUNIS</p>
+        <h1>Un café.<br>Et tout <em>fleurit.</em></h1>
+        <p class="hero-text">Des grains soigneusement choisis, des douceurs faites maison et une petite pause qui change toute la journée.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#menu">Découvrir le menu <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#histoire">Notre histoire <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note"><span class="rating-stars">★★★★★</span><span>4.9/5 · La pause préférée du quartier</span></div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85" alt="Un café fraîchement préparé dans une tasse en céramique">
+        <div class="photo-stamp"><span>FAIT AVEC</span><strong>♡</strong><span>PASSION</span></div>
+        <div class="hero-caption"><span>01 / 03</span><span>Un moment rien qu’à vous</span></div>
+      </div>
+      <span class="hero-side-note">SLOW MORNINGS · GOOD COFFEE</span>
+    </section>
+
+    <section class="promise-strip" aria-label="Nos engagements">
+      <div><span class="promise-icon">✳</span><span>Grains fraîchement torréfiés</span></div>
+      <div><span class="promise-icon">♡</span><span>Préparé avec soin, chaque jour</span></div>
+      <div><span class="promise-icon">⌁</span><span>Livraison dans le Grand Tunis</span></div>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">LA CARTE</p><h2>Vos petits <em>bonheurs.</em></h2></div>
+        <p>Un classique ou une nouvelle découverte ?<br>Il y a toujours une bonne raison de rester.</p>
+      </div>
+      <div class="category-tabs" role="group" aria-label="Filtrer le menu">
+        <button class="category-tab active" type="button" data-filter="all">Tout voir</button>
+        <button class="category-tab" type="button" data-filter="coffee">Cafés</button>
+        <button class="category-tab" type="button" data-filter="cold">Boissons fraîches</button>
+        <button class="category-tab" type="button" data-filter="sweet">Douceurs</button>
+      </div>
+      <div class="product-grid">
+        <article class="product-card" data-category="coffee" data-id="espresso" data-name="Espresso maison" data-price="6">
+          <div class="product-image coffee-img"><img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=700&q=80" alt="Espresso maison" loading="lazy"><span class="product-label">LE CLASSIQUE</span></div>
+          <div class="product-info"><div><h3>Espresso maison</h3><p>Intense, rond, notes de chocolat.</p></div><strong>6 <small>DT</small></strong></div>
+          <button class="add-button" type="button" aria-label="Ajouter Espresso maison au panier">+</button>
+        </article>
+        <article class="product-card" data-category="coffee" data-id="latte" data-name="Latte vanille" data-price="11">
+          <div class="product-image latte-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" alt="Latte crémeux" loading="lazy"><span class="product-label">COUP DE CŒUR</span></div>
+          <div class="product-info"><div><h3>Latte vanille</h3><p>Espresso, lait velouté, vanille.</p></div><strong>11 <small>DT</small></strong></div>
+          <button class="add-button" type="button" aria-label="Ajouter Latte vanille au panier">+</button>
+        </article>
+        <article class="product-card" data-category="cold" data-id="coldbrew" data-name="Cold brew orange" data-price="13">
+          <div class="product-image cold-img"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80" alt="Café cold brew rafraîchissant" loading="lazy"><span class="product-label">BIEN FRAIS</span></div>
+          <div class="product-info"><div><h3>Cold brew orange</h3><p>Infusion lente, orange fraîche.</p></div><strong>13 <small>DT</small></strong></div>
+          <button class="add-button" type="button" aria-label="Ajouter Cold brew orange au panier">+</button>
+        </article>
+        <article class="product-card" data-category="sweet" data-id="cookie" data-name="Cookie chocolat" data-price="8">
+          <div class="product-image sweet-img"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80" alt="Cookie aux pépites de chocolat" loading="lazy"><span class="product-label">SORTI DU FOUR</span></div>
+          <div class="product-info"><div><h3>Cookie chocolat</h3><p>Cœur fondant, chocolat généreux.</p></div><strong>8 <small>DT</small></strong></div>
+          <button class="add-button" type="button" aria-label="Ajouter Cookie chocolat au panier">+</button>
+        </article>
+        <article class="product-card" data-category="coffee" data-id="cappuccino" data-name="Cappuccino" data-price="10">
+          <div class="product-image cappuccino-img"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80" alt="Cappuccino avec une mousse de lait onctueuse" loading="lazy"><span class="product-label">DOUCE PAUSE</span></div>
+          <div class="product-info"><div><h3>Cappuccino</h3><p>Une mousse légère, un cœur corsé.</p></div><strong>10 <small>DT</small></strong></div>
+          <button class="add-button" type="button" aria-label="Ajouter Cappuccino au panier">+</button>
+        </article>
+        <article class="product-card" data-category="sweet" data-id="brownie" data-name="Brownie noisette" data-price="9">
+          <div class="product-image brownie-img"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80" alt="Brownie au chocolat et aux noisettes" loading="lazy"><span class="product-label">GOURMANDISE</span></div>
+          <div class="product-info"><div><h3>Brownie noisette</h3><p>Chocolat noir et noisettes grillées.</p></div><strong>9 <small>DT</small></strong></div>
+          <button class="add-button" type="button" aria-label="Ajouter Brownie noisette au panier">+</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="story-section" id="histoire">
+      <div class="story-image"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85" alt="Intérieur chaleureux d'un café de quartier" loading="lazy"><span class="story-image-note">UN LIEU POUR SE RETROUVER</span></div>
+      <div class="story-copy"><p class="eyebrow">UN PEU DE NOUS</p><h2>Petit café,<br><em>grande histoire.</em></h2><p>Bun & Bloom est né d’une idée toute simple : faire du café un vrai moment de bonheur. On choisit nos grains avec attention, on prépare nos douceurs chaque matin et on vous accueille comme à la maison.</p><p>Une pause entre deux rendez-vous, un long brunch entre amis ou juste votre latte préféré — votre place est ici.</p><a class="text-link dark-link" href="#visite">Venez nous rencontrer <span aria-hidden="true">→</span></a><span class="story-flower" aria-hidden="true">✳</span></div>
+    </section>
+
+    <section class="visit-section section-wrap" id="visite">
+      <div class="visit-copy"><p class="eyebrow">ON VOUS GARDE UNE PLACE</p><h2>À tout de <em>suite ?</em></h2><p>Retrouvez-nous au cœur de Tunis pour votre dose de café et de bonne humeur.</p><a class="button button-dark" href="https://maps.google.com/?q=cafe+Tunis" target="_blank" rel="noopener noreferrer">Voir l’itinéraire <span aria-hidden="true">↗</span></a></div>
+      <div class="visit-details"><div><span class="detail-icon">⌖</span><p><strong>Notre adresse</strong><br>12 rue de Marseille, Tunis</p></div><div><span class="detail-icon">◷</span><p><strong>Nos horaires</strong><br>Lun – Sam · 8h00 – 20h00<br>Dimanche · 9h00 – 16h00</p></div><div><span class="detail-icon">☏</span><p><strong>Un petit mot ?</strong><br><a href="tel:+21670123456">+216 70 123 456</a></p></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#accueil">BUN <i>&</i> BLOOM</a><p>Du bon café, et le reste peut attendre.</p><span>© 2026 Bun & Bloom · Fait avec amour à Tunis</span></footer>
+
+  <div class="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" aria-label="Votre panier" aria-hidden="true">
+    <div class="drawer-heading"><div><p class="eyebrow">VOTRE SÉLECTION</p><h2>Le panier</h2></div><button class="icon-button close-cart" type="button" aria-label="Fermer le panier">×</button></div>
+    <div class="cart-items"></div>
+    <div class="cart-empty"><span>☕</span><p>Votre panier est encore vide.<br>La première tournée est pour vous ?</p><button class="text-link continue-shopping" type="button">Découvrir le menu →</button></div>
+    <div class="cart-footer"><p class="delivery-note"></p><div class="cart-total"><span>Total</span><strong>0 DT</strong></div><button class="button button-dark checkout-button" type="button" disabled>Commander <span aria-hidden="true">→</span></button></div>
+  </aside>
+
+  <div class="modal-backdrop" hidden>
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="icon-button close-modal" type="button" aria-label="Fermer">×</button>
+      <p class="eyebrow">ON S’OCCUPE DE TOUT</p><h2 id="checkout-title">Finaliser la commande</h2>
+      <p class="checkout-summary"></p>
+      <form class="checkout-form">
+        <label>Votre nom<input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ex. Amira Ben Salem"></label>
+        <label>Numéro de téléphone<input name="phone" type="tel" autocomplete="tel" required maxlength="20" pattern="[0-9+() .-]{7,20}" placeholder="+216 12 345 678"></label>
+        <label>Adresse de livraison<textarea name="address" autocomplete="street-address" required minlength="6" maxlength="250" rows="2" placeholder="Rue, quartier, ville"></textarea></label>
+        <label class="notes-label">Un petit mot ? <span>(facultatif)</span><textarea name="notes" maxlength="300" rows="2" placeholder="Instructions pour la livraison..."></textarea></label>
+        <label class="honeypot" aria-hidden="true">Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="form-message" role="status" aria-live="polite"></p>
+        <button class="button button-dark submit-order" type="submit">Confirmer la commande <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="payment-note">Paiement à la livraison · Nous vous appellerons pour confirmer.</p>
+    </section>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
