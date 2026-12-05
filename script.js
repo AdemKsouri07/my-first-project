@@ -13,6 +13,12 @@
   const checkoutButton = document.querySelector(".checkout-button");
   const checkoutForm = document.querySelector(".checkout-form");
   const formMessage = document.querySelector(".form-message");
+  const accountBackdrop = document.querySelector(".account-backdrop");
+  const accountButton = document.querySelector(".account-button");
+  const accountForms = document.querySelector(".account-forms");
+  const accountProfile = document.querySelector(".account-profile");
+  let currentUser = null;
+  let pendingCheckout = false;
   const toast = document.querySelector(".toast");
   let toastTimer;
 
@@ -72,6 +78,106 @@
     saveCart();
   }
 
+  function setAccount(open) {
+    accountBackdrop.hidden = !open;
+    document.body.classList.toggle(
+      "no-scroll",
+      open || modalBackdrop.hidden === false || cartDrawer.classList.contains("open")
+    );
+    if (open) document.querySelector(".close-account").focus();
+  }
+
+  function showAuthTab(tabName) {
+    document.querySelectorAll(".auth-tab").forEach((tab) => {
+      const active = tab.dataset.authTab === tabName;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll(".auth-form").forEach((form) => {
+      form.hidden = form.dataset.authForm !== tabName;
+      form.querySelector(".auth-message").textContent = "";
+    });
+  }
+
+  function renderAccount() {
+    const signedIn = currentUser !== null;
+    accountForms.hidden = signedIn;
+    accountProfile.hidden = !signedIn;
+    accountButton.textContent = signedIn ? "Mon compte" : "Connexion";
+    if (signedIn) {
+      document.querySelector(".account-welcome").textContent =
+        `Bonjour ${currentUser.name} · ${currentUser.email}`;
+    }
+  }
+
+  async function loadOrders() {
+    if (!currentUser) return;
+    const response = await fetch("auth.php?action=orders", {
+      headers: { "Accept": "application/json" }
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Impossible de charger vos commandes.");
+
+    const orderList = document.querySelector(".order-list");
+    orderList.replaceChildren();
+    if (result.orders.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "orders-empty";
+      empty.textContent = "Vos commandes apparaîtront ici après votre premier achat.";
+      orderList.append(empty);
+      return;
+    }
+
+    const statusLabels = {
+      pending: "Reçue",
+      confirmed: "Confirmée",
+      preparing: "En préparation",
+      ready: "Prête",
+      delivered: "Livrée",
+      cancelled: "Annulée"
+    };
+    for (const order of result.orders) {
+      const card = document.createElement("article");
+      card.className = "order-card";
+      const header = document.createElement("div");
+      header.className = "order-card-heading";
+      const orderId = document.createElement("strong");
+      orderId.textContent = order.orderId;
+      const status = document.createElement("span");
+      status.className = "order-status";
+      status.textContent = statusLabels[order.status] || "Reçue";
+      header.append(orderId, status);
+      const date = document.createElement("p");
+      date.className = "order-date";
+      const parsedDate = new Date(order.createdAt);
+      date.textContent = Number.isNaN(parsedDate.getTime())
+        ? order.createdAt
+        : new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short" }).format(parsedDate);
+      const items = document.createElement("p");
+      items.className = "order-items-summary";
+      items.textContent = order.items.map((item) => `${item.quantity} × ${item.name}`).join(" · ");
+      const total = document.createElement("p");
+      total.className = "order-total";
+      total.textContent = `Total : ${formatPrice(order.total)}`;
+      card.append(header, date, items, total);
+      orderList.append(card);
+    }
+  }
+
+  async function loadAccount() {
+    try {
+      const response = await fetch("auth.php?action=me", {
+        headers: { "Accept": "application/json" }
+      });
+      const result = await response.json();
+      currentUser = response.ok ? result.user : null;
+      renderAccount();
+      if (currentUser) await loadOrders();
+    } catch (error) {
+      showToast(error.message || "Impossible de charger votre compte.");
+    }
+  }
+
   function changeQuantity(id, amount) {
     const item = cart.get(id);
     if (!item) return;
@@ -91,18 +197,26 @@
     cartDrawer.classList.toggle("open", open);
     cartDrawer.setAttribute("aria-hidden", String(!open));
     drawerBackdrop.hidden = !open;
-    document.body.classList.toggle("no-scroll", open);
+    document.body.classList.toggle(
+      "no-scroll",
+      open || modalBackdrop.hidden === false || accountBackdrop.hidden === false
+    );
     if (open) document.querySelector(".close-cart").focus();
   }
 
   function setModal(open) {
     modalBackdrop.hidden = !open;
-    document.body.classList.toggle("no-scroll", open || cartDrawer.classList.contains("open"));
+    document.body.classList.toggle(
+      "no-scroll",
+      open || cartDrawer.classList.contains("open") || accountBackdrop.hidden === false
+    );
     if (open) {
       formMessage.textContent = "";
       document.querySelector(".checkout-summary").textContent =
         `${[...cart.values()].reduce((sum, item) => sum + item.quantity, 0)} article(s) · ${cartTotal.textContent}${[...cart.values()].reduce((sum, item) => sum + item.price * item.quantity, 0) < 45 ? " · livraison 5 DT" : " · livraison offerte"}`;
-      document.querySelector(".checkout-form [name=name]").focus();
+      document.querySelector(".delivery-address").textContent =
+        `Livraison pour ${currentUser.name} · ${currentUser.phone} · ${currentUser.address}`;
+      document.querySelector(".checkout-form [name=notes]").focus();
     }
   }
 
@@ -135,6 +249,12 @@
   document.querySelector(".continue-shopping").addEventListener("click", () => setDrawer(false));
   checkoutButton.addEventListener("click", () => {
     setDrawer(false);
+    if (!currentUser) {
+      pendingCheckout = true;
+      showAuthTab("login");
+      setAccount(true);
+      return;
+    }
     setModal(true);
   });
   document.querySelector(".close-modal").addEventListener("click", () => setModal(false));
@@ -145,6 +265,79 @@
     if (event.key === "Escape") {
       setDrawer(false);
       setModal(false);
+      setAccount(false);
+    }
+  });
+
+  accountButton.addEventListener("click", () => {
+    if (!currentUser) showAuthTab("login");
+    setAccount(true);
+  });
+  document.querySelector(".close-account").addEventListener("click", () => setAccount(false));
+  accountBackdrop.addEventListener("click", (event) => {
+    if (event.target === accountBackdrop) setAccount(false);
+  });
+  document.querySelectorAll(".auth-tab").forEach((tab) => {
+    tab.addEventListener("click", () => showAuthTab(tab.dataset.authTab));
+  });
+  document.querySelectorAll(".auth-form").forEach((form) => {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const message = form.querySelector(".auth-message");
+      submitButton.disabled = true;
+      message.textContent = "Connexion en cours...";
+      try {
+        const values = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch(`auth.php?action=${form.dataset.authForm}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(values)
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          message.textContent = result.error || "Impossible de traiter votre demande.";
+          return;
+        }
+        currentUser = result.user;
+        renderAccount();
+        try {
+          await loadOrders();
+        } catch (error) {
+          showToast(error.message || "Impossible de charger vos commandes.");
+        }
+        form.reset();
+        setAccount(false);
+        showToast(`Bienvenue ${currentUser.name} !`);
+        if (pendingCheckout) {
+          pendingCheckout = false;
+          setModal(true);
+        }
+      } catch (error) {
+        message.textContent = error.message || "Une erreur est survenue. Réessayez.";
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  });
+  document.querySelector(".logout-button").addEventListener("click", async () => {
+    try {
+      const response = await fetch("auth.php?action=logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: "{}"
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "La déconnexion a échoué.");
+      currentUser = null;
+      pendingCheckout = false;
+      renderAccount();
+      showAuthTab("login");
+      setAccount(false);
+      showToast("Vous êtes déconnecté.");
+    } catch (error) {
+      showToast(error.message || "La déconnexion a échoué.");
     }
   });
 
@@ -169,9 +362,6 @@
     formMessage.style.color = "#746b61";
     const formData = new FormData(checkoutForm);
     const order = {
-      name: String(formData.get("name") ?? ""),
-      phone: String(formData.get("phone") ?? ""),
-      address: String(formData.get("address") ?? ""),
       notes: String(formData.get("notes") ?? ""),
       website: String(formData.get("website") ?? ""),
       items: [...cart.values()].map(({ id, quantity }) => ({ id, quantity }))
@@ -188,6 +378,14 @@
         formMessage.textContent = typeof result.error === "string"
           ? result.error
           : "Impossible d’envoyer la commande.";
+        if (response.status === 401) {
+          currentUser = null;
+          renderAccount();
+          setModal(false);
+          pendingCheckout = true;
+          showAuthTab("login");
+          setAccount(true);
+        }
         return;
       }
       cart.clear();
@@ -195,6 +393,7 @@
       checkoutForm.reset();
       setModal(false);
       showToast(`Commande ${result.orderId} confirmée — merci !`);
+      loadOrders().catch((error) => showToast(error.message || "Impossible de charger vos commandes."));
     } catch (error) {
       formMessage.style.color = "#9d3e2e";
       formMessage.textContent = error.message || "Une erreur est survenue. Réessayez dans un instant.";
@@ -214,4 +413,5 @@
     }
   } catch {}
   renderCart();
+  loadAccount();
 })();
